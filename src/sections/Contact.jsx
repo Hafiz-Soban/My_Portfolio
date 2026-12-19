@@ -72,23 +72,44 @@ export const Contact = () => {
     setStatus('submitting');
     setErrorMessage('');
 
+    // Web3Forms Access Key for sobanhashmani@gmail.com
+    const WEB3FORMS_ACCESS_KEY = 'ba5558aa-c626-4e5b-b376-1cb9b2c7ed3e';
+
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${personalInfo.email}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
-        body: JSON.stringify({
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          subject: formData.subject.trim(),
-          message: formData.message.trim(),
-          _subject: `Portfolio Inquiry: ${formData.subject.trim()}`,
-          _replyto: formData.email.trim(),
-          _template: 'table'
-        })
-      });
+      let response;
+
+      if (WEB3FORMS_ACCESS_KEY) {
+        response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            name: formData.name.trim(),
+            email: formData.email.trim(),
+            subject: `Portfolio Inquiry: ${formData.subject.trim()}`,
+            message: formData.message.trim(),
+            from_name: formData.name.trim()
+          })
+        });
+      } else {
+        const payload = new FormData();
+        payload.append('name', formData.name.trim());
+        payload.append('email', formData.email.trim());
+        payload.append('subject', formData.subject.trim());
+        payload.append('message', formData.message.trim());
+        payload.append('_subject', `Portfolio Inquiry: ${formData.subject.trim()}`);
+
+        response = await fetch(`https://formsubmit.co/ajax/${personalInfo.email}`, {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json'
+          },
+          body: payload
+        });
+      }
 
       const result = await response.json().catch(() => ({}));
       if (!response.ok || (result.success !== 'true' && result.success !== true)) {
@@ -109,13 +130,8 @@ export const Contact = () => {
       setFormData({ name: '', email: '', subject: '', message: '', bot_trap: '' });
     } catch (err) {
       console.error('Email submission error:', err);
-      const isLocalhost =
-        typeof window !== 'undefined' &&
-        (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
       setErrorMessage(
-        isLocalhost
-          ? 'FormSubmit requires a live domain (it blocks localhost). Deploy your site to test live, or use your email app below.'
-          : err.message || 'An error occurred sending the message. Please try again later.'
+        err.message || 'An error occurred sending the message. Please try again later.'
       );
       setStatus('error');
     }
