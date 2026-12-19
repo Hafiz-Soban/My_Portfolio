@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt, FaLock } from 'react-icons/fa';
+import { FaGithub, FaExternalLinkAlt, FaLock, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import { projects } from '../data/portfolioData';
 import { GlassCard } from '../components/GlassCard';
 import { ProjectModal } from '../components/ProjectModal';
 
 const categories = ['All', 'WordPress', 'Shopify'];
+const PROJECTS_PER_PAGE = 4;
 
 const getDomain = (url) => {
   if (!url || url === '#') return 'preview.local';
@@ -18,12 +19,35 @@ const getDomain = (url) => {
 
 export const Projects = () => {
   const [activeFilter, setActiveFilter] = useState('All');
+  const [currentPage, setCurrentPage] = useState(1);
   const [selectedProject, setSelectedProject] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const filteredProjects = activeFilter === 'All'
     ? projects
     : projects.filter((p) => p.category === activeFilter);
+
+  const totalPages = Math.ceil(filteredProjects.length / PROJECTS_PER_PAGE);
+  const paginatedProjects = filteredProjects.slice(
+    (currentPage - 1) * PROJECTS_PER_PAGE,
+    currentPage * PROJECTS_PER_PAGE
+  );
+
+  const handleFilterChange = (cat) => {
+    setActiveFilter(cat);
+    setCurrentPage(1);
+  };
+
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+    const section = document.querySelector('#projects');
+    if (section) {
+      window.scrollTo({
+        top: section.offsetTop - 80,
+        behavior: 'smooth'
+      });
+    }
+  };
 
   const handleOpenModal = (project) => {
     setSelectedProject(project);
@@ -61,7 +85,7 @@ export const Projects = () => {
               return (
                 <button
                   key={cat}
-                  onClick={() => setActiveFilter(cat)}
+                  onClick={() => handleFilterChange(cat)}
                   className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs md:text-sm font-semibold transition-all focus:outline-none ${
                     activeFilter === cat
                       ? 'text-white bg-brand-primary shadow-[0_0_20px_rgba(124,58,237,0.35)]'
@@ -90,8 +114,8 @@ export const Projects = () => {
           className="grid grid-cols-1 md:grid-cols-2 gap-8"
         >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, index) => {
-              const isFeatured = index === 0 && filteredProjects.length % 2 === 1;
+            {paginatedProjects.map((project, index) => {
+              const isFeatured = index === 0 && paginatedProjects.length % 2 === 1;
               return (
                 <motion.div
                   key={project.id}
@@ -216,6 +240,45 @@ export const Projects = () => {
             })}
           </AnimatePresence>
         </motion.div>
+
+        {totalPages > 1 && (
+          <div className="flex items-center justify-center gap-2 mt-12">
+            <button
+              type="button"
+              onClick={() => handlePageChange(currentPage - 1)}
+              disabled={currentPage === 1}
+              aria-label="Previous page"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-theme-surface border border-theme-border text-theme-text hover:border-brand-primary/50 hover:text-brand-accent transition-all disabled:opacity-40 disabled:pointer-events-none focus:outline-none"
+            >
+              <FaChevronLeft className="text-xs" />
+            </button>
+
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+              <button
+                key={page}
+                type="button"
+                onClick={() => handlePageChange(page)}
+                className={`w-10 h-10 rounded-full text-xs md:text-sm font-bold transition-all focus:outline-none ${
+                  currentPage === page
+                    ? 'bg-brand-primary text-white shadow-[0_0_20px_rgba(124,58,237,0.35)]'
+                    : 'bg-theme-surface border border-theme-border text-theme-muted hover:text-theme-text hover:border-brand-primary/40'
+                }`}
+              >
+                {page}
+              </button>
+            ))}
+
+            <button
+              type="button"
+              onClick={() => handlePageChange(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              aria-label="Next page"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-theme-surface border border-theme-border text-theme-text hover:border-brand-primary/50 hover:text-brand-accent transition-all disabled:opacity-40 disabled:pointer-events-none focus:outline-none"
+            >
+              <FaChevronRight className="text-xs" />
+            </button>
+          </div>
+        )}
 
         {filteredProjects.length === 0 && (
           <div className="text-center py-16 px-6 rounded-2xl bg-theme-surface/50 border border-theme-border/40">
