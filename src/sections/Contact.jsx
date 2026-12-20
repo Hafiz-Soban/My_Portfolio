@@ -173,23 +173,23 @@ export const Contact = () => {
             <div className="flex flex-col gap-4">
               
               {/* Location Card */}
-              <GlassCard className="flex items-center gap-4 p-5 hover:border-brand-primary/20" hover={false}>
-                <div className="w-12 h-12 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center text-xl shrink-0">
+              <GlassCard className="card-shine group flex items-center gap-4 p-5 hover:-translate-y-1 hover:border-brand-primary/40 hover:shadow-[0_10px_25px_rgba(124,58,237,0.12)] transition-all duration-300" hover={false}>
+                <div className="w-12 h-12 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center text-xl shrink-0 group-hover:scale-110 group-hover:bg-brand-primary group-hover:text-white transition-all duration-300">
                   <FaMapMarkerAlt />
                 </div>
                 <div className="text-left select-none">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-theme-muted">Location</span>
+                  <span className="text-xs uppercase font-bold tracking-wider text-theme-muted">Location</span>
                   <p className="text-sm font-semibold text-theme-text mt-0.5 leading-snug">{personalInfo.location}</p>
                 </div>
               </GlassCard>
 
               {/* Email Address Card */}
-              <GlassCard className="flex items-center gap-4 p-5 hover:border-brand-primary/20" hover={false}>
-                <div className="w-12 h-12 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center text-xl shrink-0">
+              <GlassCard className="card-shine group flex items-center gap-4 p-5 hover:-translate-y-1 hover:border-brand-primary/40 hover:shadow-[0_10px_25px_rgba(124,58,237,0.12)] transition-all duration-300" hover={false}>
+                <div className="w-12 h-12 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center text-xl shrink-0 group-hover:scale-110 group-hover:bg-brand-primary group-hover:text-white transition-all duration-300">
                   <FaEnvelope />
                 </div>
                 <div className="text-left">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-theme-muted">Direct Mail</span>
+                  <span className="text-xs uppercase font-bold tracking-wider text-theme-muted">Direct Mail</span>
                   <a href={`mailto:${personalInfo.email}`} className="text-sm font-semibold text-theme-text hover:text-brand-accent transition-colors block mt-0.5">
                     {personalInfo.email}
                   </a>
@@ -197,12 +197,12 @@ export const Contact = () => {
               </GlassCard>
 
               {/* Phone Card */}
-              <GlassCard className="flex items-center gap-4 p-5 hover:border-brand-primary/20" hover={false}>
-                <div className="w-12 h-12 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center text-xl shrink-0">
+              <GlassCard className="card-shine group flex items-center gap-4 p-5 hover:-translate-y-1 hover:border-brand-primary/40 hover:shadow-[0_10px_25px_rgba(124,58,237,0.12)] transition-all duration-300" hover={false}>
+                <div className="w-12 h-12 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center text-xl shrink-0 group-hover:scale-110 group-hover:bg-brand-primary group-hover:text-white transition-all duration-300">
                   <FaPhoneAlt />
                 </div>
                 <div className="text-left">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-theme-muted">Phone Contact</span>
+                  <span className="text-xs uppercase font-bold tracking-wider text-theme-muted">Phone Contact</span>
                   <a href={`tel:${personalInfo.phone.replace(/\s+/g, '')}`} className="text-sm font-semibold text-theme-text hover:text-brand-accent transition-colors block mt-0.5">
                     {personalInfo.phone}
                   </a>
@@ -275,7 +275,7 @@ export const Contact = () => {
                           disabled={status === 'submitting'}
                         />
                         {formErrors.name && (
-                          <span className="text-[10px] text-brand-error font-medium select-none">{formErrors.name}</span>
+                          <span className="text-xs text-brand-error font-medium select-none">{formErrors.name}</span>
                         )}
                       </div>
 
@@ -294,7 +294,7 @@ export const Contact = () => {
                           disabled={status === 'submitting'}
                         />
                         {formErrors.email && (
-                          <span className="text-[10px] text-brand-error font-medium select-none">{formErrors.email}</span>
+                          <span className="text-xs text-brand-error font-medium select-none">{formErrors.email}</span>
                         )}
                       </div>
 
@@ -315,7 +315,7 @@ export const Contact = () => {
                         disabled={status === 'submitting'}
                       />
                       {formErrors.subject && (
-                        <span className="text-[10px] text-brand-error font-medium select-none">{formErrors.subject}</span>
+                        <span className="text-xs text-brand-error font-medium select-none">{formErrors.subject}</span>
                       )}
                     </div>
 
@@ -334,7 +334,7 @@ export const Contact = () => {
                         disabled={status === 'submitting'}
                       />
                       {formErrors.message && (
-                        <span className="text-[10px] text-brand-error font-medium select-none">{formErrors.message}</span>
+                        <span className="text-xs text-brand-error font-medium select-none">{formErrors.message}</span>
                       )}
                     </div>
 
@@ -342,7 +342,7 @@ export const Contact = () => {
                     <button
                       type="submit"
                       disabled={status === 'submitting'}
-                      className="mt-2 w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-brand-primary text-white font-bold text-sm shadow-[0_0_15px_rgba(124,58,237,0.3)] hover:opacity-95 transition-opacity disabled:opacity-50 cursor-pointer focus:outline-none"
+                      className="shimmer-btn group mt-2 w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-brand-primary text-white font-bold text-sm shadow-[0_0_15px_rgba(124,58,237,0.3)] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(124,58,237,0.45)] active:scale-[0.99] transition-all duration-300 disabled:opacity-50 cursor-pointer focus:outline-none"
                     >
                       {status === 'submitting' ? (
                         <>
@@ -350,7 +350,7 @@ export const Contact = () => {
                         </>
                       ) : (
                         <>
-                          Send Message <FaPaperPlane className="text-xs" />
+                          Send Message <FaPaperPlane className="text-xs transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
                         </>
                       )}
                     </button>

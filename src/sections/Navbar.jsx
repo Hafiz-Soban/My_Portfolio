@@ -72,7 +72,6 @@ export const Navbar = () => {
             className="text-2xl font-black tracking-wider text-theme-text select-none group"
           >
             SOBAN
-            <span className="text-brand-accent group-hover:animate-pulse">.</span>
           </a>
 
           {/* Desktop Navigation Links */}

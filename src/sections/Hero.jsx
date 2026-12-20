@@ -119,9 +119,9 @@ export const Hero = () => {
               <a
                 href="#contact"
                 onClick={(e) => handleCTAClick(e, '#contact')}
-                className="flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-brand-primary text-white font-bold text-sm shadow-[0_0_20px_rgba(124,58,237,0.3)] hover:opacity-90 transition-opacity focus:outline-none"
+                className="shimmer-btn group flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-brand-primary text-white font-bold text-sm shadow-[0_0_20px_rgba(124,58,237,0.3)] hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(124,58,237,0.45)] active:scale-95 transition-all duration-300 focus:outline-none"
               >
-                Hire Me <FaArrowRight className="text-xs" />
+                Hire Me <FaArrowRight className="text-xs transition-transform duration-300 group-hover:translate-x-1" />
               </a>
             </Magnetic>
 
@@ -132,9 +132,9 @@ export const Hero = () => {
                 download="Hafiz_M_Soban_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-theme-surface border border-theme-border text-theme-text font-bold text-sm hover:border-brand-accent transition-colors focus:outline-none"
+                className="group flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-theme-surface border border-theme-border text-theme-text font-bold text-sm hover:-translate-y-1 hover:border-brand-accent hover:text-brand-accent hover:shadow-[0_10px_25px_rgba(6,182,212,0.18)] active:scale-95 transition-all duration-300 focus:outline-none"
               >
-                Download CV <FaDownload className="text-xs" />
+                Download CV <FaDownload className="text-xs transition-transform duration-300 group-hover:translate-y-0.5" />
               </a>
             </Magnetic>
           </motion.div>
@@ -149,9 +149,17 @@ export const Hero = () => {
           className="lg:col-span-5 flex justify-center items-center relative"
         >
           {/* Neon background circle light overlay */}
-          <div className="absolute w-72 h-72 rounded-full bg-brand-primary/20 blur-3xl" />
+          <motion.div
+            animate={{ scale: [1, 1.12, 1], opacity: [0.35, 0.6, 0.35] }}
+            transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute w-72 h-72 rounded-full bg-brand-primary/25 blur-3xl pointer-events-none"
+          />
 
-          <div className="relative w-full max-w-[340px] aspect-square rounded-[32px] overflow-hidden border-2 border-theme-border/50 shadow-2xl group flex items-center justify-center p-1 bg-theme-surface/40 backdrop-blur-sm z-10">
+          <motion.div
+            animate={{ y: [0, -8, 0] }}
+            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+            className="relative w-full max-w-[340px] aspect-square rounded-[32px] overflow-hidden border-2 border-theme-border/50 shadow-2xl group flex items-center justify-center p-1 bg-theme-surface/40 backdrop-blur-sm z-10 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_rgba(124,58,237,0.28)] transition-all duration-500"
+          >
             {/* Interactive border glow ring */}
             <div className="absolute inset-0 border border-brand-accent/30 rounded-[30px] opacity-100 group-hover:border-brand-primary/50 transition-colors duration-300 pointer-events-none z-10" />
             <img
@@ -159,30 +167,10 @@ export const Hero = () => {
               alt="Hafiz Muhammad Soban"
               className="w-full h-full object-cover rounded-[28px] group-hover:scale-105 transition-transform duration-700 ease-out select-none"
             />
-          </div>
+          </motion.div>
 
         </motion.div>
 
-      </div>
-
-      {/* Mouse scroll down indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 opacity-60">
-        <span className="text-[10px] tracking-[0.25em] text-theme-muted uppercase select-none">
-          Scroll
-        </span>
-        <motion.div
-          animate={{
-            y: [0, 8, 0],
-          }}
-          transition={{
-            duration: 1.6,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="w-5 h-9 rounded-full border border-theme-muted flex justify-center pt-2"
-        >
-          <div className="w-1 h-2 bg-brand-accent rounded-full" />
-        </motion.div>
       </div>
 
     </section>

@@ -94,7 +94,7 @@ export const Projects = () => {
                 >
                   <span>{cat}</span>
                   <span
-                    className={`text-[10px] px-2 py-0.5 rounded-full ${
+                    className={`text-xs px-2 py-0.5 rounded-full ${
                       activeFilter === cat
                         ? 'bg-white/20 text-white'
                         : 'bg-theme-hover text-theme-muted'
@@ -127,7 +127,7 @@ export const Projects = () => {
                   className={isFeatured ? 'md:col-span-2' : ''}
                 >
                   <GlassCard
-                    className={`p-0 border-theme-border/40 hover:border-brand-primary/40 flex flex-col h-full group overflow-hidden cursor-pointer transition-all duration-300 shadow-lg hover:shadow-[0_20px_50px_rgba(124,58,237,0.12)] ${
+                    className={`p-0 border-theme-border/40 hover:border-brand-primary/40 hover:-translate-y-1.5 flex flex-col h-full group overflow-hidden cursor-pointer transition-all duration-300 shadow-lg hover:shadow-[0_20px_50px_rgba(124,58,237,0.16)] ${
                       isFeatured ? 'lg:grid lg:grid-cols-12' : ''
                     }`}
                     hover={false}
@@ -147,12 +147,12 @@ export const Projects = () => {
                           <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
                         </div>
 
-                        <div className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] text-slate-300 font-mono max-w-[210px] truncate">
+                        <div className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-slate-300 font-mono max-w-[210px] truncate">
                           <FaLock className="text-[9px] text-emerald-400 shrink-0" />
                           <span className="truncate">{getDomain(project.demo)}</span>
                         </div>
 
-                        <span className="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-brand-primary/20 border border-brand-primary/30 text-brand-accent">
+                        <span className="px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider rounded-full bg-brand-primary/20 border border-brand-primary/30 text-brand-accent">
                           {project.category}
                         </span>
                       </div>
@@ -172,7 +172,7 @@ export const Projects = () => {
 
                         {/* Subtle bottom gradient + scroll hint */}
                         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#050816]/85 via-[#050816]/30 to-transparent flex items-end justify-between px-4 pb-3 transition-opacity duration-300 group-hover:opacity-0">
-                          <span className="text-[11px] font-medium text-slate-200 bg-[#050816]/75 border border-white/10 px-3 py-1 rounded-full backdrop-blur-sm">
+                          <span className="text-xs font-medium text-slate-200 bg-[#050816]/75 border border-white/10 px-3 py-1 rounded-full backdrop-blur-sm">
                             Hover to scroll full page
                           </span>
                         </div>
@@ -187,10 +187,10 @@ export const Projects = () => {
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-2">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-brand-accent">
+                          <span className="text-xs font-bold uppercase tracking-wider text-brand-accent">
                             {project.type || project.category}
                           </span>
-                          <span className="text-[11px] font-semibold text-brand-success">
+                          <span className="text-xs font-semibold text-brand-success">
                             {project.status}
                           </span>
                         </div>
@@ -225,7 +225,7 @@ export const Projects = () => {
                               target="_blank"
                               rel="noreferrer"
                               onClick={(e) => e.stopPropagation()}
-                              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary text-white text-xs font-bold shadow-[0_0_15px_rgba(124,58,237,0.3)] hover:opacity-90 transition-opacity focus:outline-none"
+                              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary text-white text-xs font-bold shadow-[0_0_15px_rgba(124,58,237,0.3)] hover:opacity-90 hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none"
                             >
                               <span>Visit Live Site</span>
                               <FaExternalLinkAlt className="text-[10px]" />

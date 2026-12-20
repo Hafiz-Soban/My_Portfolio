@@ -33,15 +33,27 @@ export const About = () => {
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative z-10">
         
         {/* Section Title */}
-        <div className="flex flex-col items-start text-left mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-col items-start text-left mb-16"
+        >
           <span className="text-xs font-bold uppercase tracking-[0.3em] text-brand-primary mb-2">
             01 / Professional Journey
           </span>
           <h2 className="text-3xl md:text-5xl font-black text-theme-text">
             About Me
           </h2>
-          <div className="w-12 h-1 bg-brand-primary rounded-full mt-4" />
-        </div>
+          <motion.div
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="w-12 h-1 bg-brand-primary rounded-full mt-4 origin-left"
+          />
+        </motion.div>
 
         {/* Grid Content */}
         <motion.div
@@ -73,7 +85,7 @@ export const About = () => {
               {personalInfo.stats.map((stat, idx) => (
                 <GlassCard 
                   key={idx} 
-                  className="flex flex-col items-start gap-1 p-5 relative overflow-hidden group hover:border-brand-accent/30"
+                  className="card-shine flex flex-col items-start gap-1 p-5 relative overflow-hidden group hover:-translate-y-1.5 hover:border-brand-accent/40 hover:shadow-[0_14px_32px_rgba(124,58,237,0.16)] transition-all duration-300"
                 >
                   {/* Subtle hover background highlight */}
                   <div className="absolute top-0 right-0 w-24 h-24 rounded-full bg-brand-accent/5 blur-2xl group-hover:scale-150 transition-transform duration-500" />

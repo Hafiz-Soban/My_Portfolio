@@ -86,7 +86,7 @@ export const Experience = () => {
                 >
                   
                   {/* Glowing Node Marker Bullet */}
-                  <div className="absolute left-4 md:left-1/2 w-8 h-8 rounded-full bg-theme-surface border-2 border-brand-primary transform -translate-x-[15px] md:-translate-x-1/2 flex items-center justify-center text-xs text-brand-primary z-10 shadow-[0_0_10px_rgba(124,58,237,0.3)]">
+                  <div className="absolute left-4 md:left-1/2 w-8 h-8 rounded-full bg-theme-surface border-2 border-brand-primary transform -translate-x-[15px] md:-translate-x-1/2 flex items-center justify-center text-xs text-brand-primary z-10 shadow-[0_0_10px_rgba(124,58,237,0.3)] hover:scale-125 transition-transform duration-300">
                     {isWork ? <FaBriefcase /> : <FaGraduationCap />}
                   </div>
 
@@ -97,9 +97,9 @@ export const Experience = () => {
                       animate={isInView ? { opacity: 1, x: 0 } : {}}
                       transition={{ type: 'spring', stiffness: 80, damping: 15, delay: idx * 0.15 }}
                     >
-                      <GlassCard className="p-6 md:p-8 hover:border-brand-primary/30 relative">
+                      <GlassCard className="card-shine p-6 md:p-8 hover:-translate-y-1.5 hover:border-brand-primary/40 hover:shadow-[0_14px_35px_rgba(124,58,237,0.15)] transition-all duration-300 relative">
                         {/* Dynamic duration indicator tag */}
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-brand-accent block mb-2">
+                        <span className="text-xs font-bold uppercase tracking-wider text-brand-accent block mb-2">
                           {item.duration}
                         </span>
 
@@ -111,7 +111,7 @@ export const Experience = () => {
                           <span className="text-sm font-semibold text-brand-primary">
                             {item.company}
                           </span>
-                          <span className="text-[10px] px-2 py-0.5 rounded bg-theme-border/40 border border-theme-border/60 text-theme-muted font-medium">
+                          <span className="text-xs px-2 py-0.5 rounded bg-theme-border/40 border border-theme-border/60 text-theme-muted font-medium">
                             {item.status}
                           </span>
                         </div>
@@ -126,7 +126,7 @@ export const Experience = () => {
                           {item.achievements.map((bullet, bIdx) => (
                             <div key={bIdx} className="flex gap-2.5 items-start">
                               <span className="w-1.5 h-1.5 rounded-full bg-brand-primary shrink-0 mt-1.5" />
-                              <p className="text-[11px] md:text-xs text-theme-muted leading-relaxed select-none">
+                              <p className="text-xs md:text-sm text-theme-muted leading-relaxed select-none">
                                 {bullet}
                               </p>
                             </div>

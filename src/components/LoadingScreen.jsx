@@ -64,7 +64,7 @@ export const LoadingScreen = ({ onComplete }) => {
         {/* Branding Intro */}
         <div ref={textRef} className="text-center mb-8 select-none">
           <h1 className="text-5xl md:text-6xl font-extrabold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-brand-accent to-brand-primary bg-[length:200%_auto] animate-pulse">
-            SOBAN.
+            SOBAN
           </h1>
           <p className="text-xs tracking-[0.4em] text-zinc-500 uppercase mt-3">
             Web Developer

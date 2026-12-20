@@ -72,12 +72,12 @@ export const Services = () => {
             return (
               <motion.div key={service.id} variants={cardVariants}>
                 <TiltCard maxTilt={10} className="h-full">
-                  <GlassCard className="h-full flex flex-col items-start p-8 border-theme-border/40 hover:border-brand-primary/30 group relative overflow-hidden">
+                  <GlassCard className="card-shine h-full flex flex-col items-start p-8 border-theme-border/40 hover:-translate-y-1.5 hover:border-brand-primary/40 hover:shadow-[0_16px_38px_rgba(124,58,237,0.15)] transition-all duration-300 group relative overflow-hidden">
                     {/* Corner gradient backdrop lights */}
                     <div className="absolute -top-12 -right-12 w-24 h-24 rounded-full bg-brand-primary/5 blur-2xl group-hover:scale-150 transition-transform duration-500 pointer-events-none" />
                     
                     {/* Glowing Circular Icon wrapper */}
-                    <div className="w-14 h-14 rounded-2xl bg-brand-primary/10 text-brand-primary flex items-center justify-center text-3xl group-hover:bg-brand-primary group-hover:text-white transition-all duration-300 shadow-[0_0_15px_rgba(124,58,237,0.15)] mb-6 select-none">
+                    <div className="w-14 h-14 rounded-2xl bg-brand-primary/10 text-brand-primary flex items-center justify-center text-3xl group-hover:bg-brand-primary group-hover:text-white group-hover:scale-110 group-hover:-rotate-3 transition-all duration-300 shadow-[0_0_15px_rgba(124,58,237,0.15)] mb-6 select-none">
                       <IconComponent />
                     </div>
 
@@ -90,10 +90,11 @@ export const Services = () => {
                       {service.description}
                     </p>
 
-                    <div className="w-full pt-4 border-t border-theme-border/20 text-left">
-                      <p className="text-[11px] text-theme-muted group-hover:text-theme-text transition-colors leading-relaxed">
+                    <div className="w-full pt-4 border-t border-theme-border/20 text-left relative">
+                      <p className="text-xs text-theme-muted group-hover:text-theme-text transition-colors leading-relaxed">
                         {service.details}
                       </p>
+                      <span className="block h-[2px] w-0 group-hover:w-full bg-gradient-to-r from-brand-primary to-brand-accent transition-all duration-500 mt-4 rounded-full" />
                     </div>
 
                   </GlassCard>
